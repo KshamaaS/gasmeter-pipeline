@@ -1,0 +1,174 @@
+{
+ "_note": "Reference geometry for automatic meter finding (stage2_auto.py). Coordinates are within each camera view (2304 x 1296).",
+ "shipping_dial": {
+  "type": "dial",
+  "reference_image": "refs/cam2_session2_reference.jpg",
+  "reference_from": "Camera_2, 26 Apr 2026 20:01",
+  "views": {
+   "top": {
+    "dials": [
+     {
+      "id": "d1",
+      "center": [
+       1062.9,
+       888.4
+      ]
+     },
+     {
+      "id": "d2",
+      "center": [
+       1112.9,
+       875.2
+      ]
+     },
+     {
+      "id": "d3",
+      "center": [
+       1164.6,
+       878.1
+      ]
+     },
+     {
+      "id": "d4",
+      "center": [
+       1212.8,
+       895.5
+      ]
+     },
+     {
+      "id": "d5",
+      "center": [
+       1085.5,
+       934.4
+      ]
+     },
+     {
+      "id": "d6",
+      "center": [
+       1135.5,
+       948.4
+      ]
+     }
+    ],
+    "radius": 25.0,
+    "up": [
+     0.0217,
+     -0.9998
+    ]
+   },
+   "bottom": {
+    "dials": [
+     {
+      "id": "d1",
+      "center": [
+       1008.4,
+       574.0
+      ]
+     },
+     {
+      "id": "d2",
+      "center": [
+       1057.7,
+       559.8
+      ]
+     },
+     {
+      "id": "d3",
+      "center": [
+       1109.7,
+       563.2
+      ]
+     },
+     {
+      "id": "d4",
+      "center": [
+       1157.6,
+       581.1
+      ]
+     },
+     {
+      "id": "d5",
+      "center": [
+       1029.7,
+       621.3
+      ]
+     },
+     {
+      "id": "d6",
+      "center": [
+       1080.3,
+       635.3
+      ]
+     }
+    ],
+    "radius": 26.3,
+    "up": [
+     0.0435,
+     -0.9991
+    ]
+   }
+  }
+ },
+ "ncl_counter": {
+  "type": "counter",
+  "reference_image": "refs/ncl_reference.jpg",
+  "reference_from": "Camera_2, 30 Apr 2026 15:00 (upscaled from a half size frame)",
+  "views": {
+   "top": {
+    "windows": [
+     {
+      "name": "compensated",
+      "wheels": 7,
+      "corners": [
+       [
+        972,
+        524
+       ],
+       [
+        1144,
+        514
+       ],
+       [
+        1146,
+        544
+       ],
+       [
+        974,
+        554
+       ]
+      ],
+      "decimals": 2
+     }
+    ]
+   },
+   "bottom": {
+    "windows": [
+     {
+      "name": "compensated",
+      "wheels": 7,
+      "corners": [
+       [
+        984,
+        108
+       ],
+       [
+        1150,
+        98
+       ],
+       [
+        1150,
+        124
+       ],
+       [
+        986,
+        132
+       ]
+      ],
+      "decimals": 2
+     }
+    ]
+   }
+  },
+  "_wheels_note": "7 wheels left to right; the last 'decimals' wheels are fractions of one count (blue wheels on the NCL meter)"
+ }
+}

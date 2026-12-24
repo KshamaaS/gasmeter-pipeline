@@ -1,0 +1,28 @@
+{
+  "recording": "Commane lab gas meters, 22 to 30 April 2026",
+  "timezone": "America/New_York",
+  "meters": {
+    "shipping_dial": {
+      "max_flow_cuft_per_min": 11.5,
+      "known_readings": [
+        {"time": "2026-04-27T16:52:59-04:00", "reading": 8359099.5, "use": "anchor",
+         "source": "pilot reading, digits confirmed from all dials in the video"},
+        {"time": "2026-04-23T04:57:21-04:00", "reading": 8343781.0, "use": "anchor",
+         "source": "pilot video, just before the dawn fog on 23 April"},
+        {"time": "2026-04-22T20:02:57-04:00", "reading": 8342632.0, "use": "check", "source": "pilot video"},
+        {"time": "2026-04-23T10:11:47-04:00", "reading": 8344337.0, "use": "check", "source": "pilot photo"},
+        {"time": "2026-04-27T17:02:58-04:00", "reading": 8359150.0, "use": "check", "source": "pilot video"}
+      ]
+    },
+    "ncl_counter": {
+      "cuft_per_count": 100.0,
+      "max_flow_cuft_per_min": 30.0,
+      "known_readings": [
+        {"time": "2026-04-30T18:37:00-04:00", "reading": 7138940.0, "use": "anchor",
+         "source": "pilot reading 71389.4 x 100 cu ft"},
+        {"time": "2026-04-30T09:18:00-04:00", "reading": 7133884.0, "use": "check",
+         "source": "pilot photo 71338.84 x 100 cu ft"}
+      ]
+    }
+  }
+}

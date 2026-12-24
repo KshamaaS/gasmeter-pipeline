@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS
+.DS_Store
+._*
+
+# footage and results never go into the repository (too large; kept on lab storage)
+*.mp4
+*.tar
+*.zip
+results*/
+data/
+deliverables/
+stress_*/
+selftest_*/

@@ -1,0 +1,4 @@
+# Python 3.9 or newer, and ffmpeg on the PATH (macOS: brew install ffmpeg)
+opencv-python>=4.8
+numpy>=1.24
+matplotlib>=3.6

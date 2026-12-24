@@ -1,0 +1,75 @@
+{
+  "_note": "Meter definitions used by stage2_mark.py and later stages. Fields marked VERIFY are not confirmed yet.",
+  "shipping_dial": {
+    "type": "dial",
+    "description": "Shipping building index: 6 dials, 4 in the top row and 2 in the bottom row",
+    "click_order": "top row left to right (d1 to d4), then bottom row left to right (d5, d6)",
+    "dials": [
+      {
+        "id": "d1",
+        "name": "1,000,000 dial: shows the hundred thousands digit",
+        "cu_ft_per_rev": 1000000,
+        "rotation": "clockwise as seen by the camera"
+      },
+      {
+        "id": "d2",
+        "name": "100,000 dial: shows the ten thousands digit",
+        "cu_ft_per_rev": 100000,
+        "rotation": "counterclockwise as seen by the camera"
+      },
+      {
+        "id": "d3",
+        "name": "10,000 dial: shows the thousands digit",
+        "cu_ft_per_rev": 10000,
+        "rotation": "clockwise as seen by the camera"
+      },
+      {
+        "id": "d4",
+        "name": "1,000 dial: shows the hundreds digit",
+        "cu_ft_per_rev": 1000,
+        "rotation": "counterclockwise as seen by the camera"
+      },
+      {
+        "id": "d5",
+        "name": "10,000,000 dial: shows the millions digit",
+        "cu_ft_per_rev": 10000000,
+        "rotation": "counterclockwise (VERIFY, inferred from one reading) as seen by the camera"
+      },
+      {
+        "id": "d6",
+        "name": "FIVE FEET test dial",
+        "cu_ft_per_rev": 5,
+        "rotation": "clockwise as seen by the camera"
+      }
+    ],
+    "_known_from_pilot": "Labels give gas per full turn. Confirmed on 27 Apr 2026 16:53 against the pilot reading 8,359,099.5: all dials agree."
+  },
+  "ncl_counter": {
+    "type": "counter",
+    "description": "NCL Roots rotary meter: number wheel counters",
+    "windows": [
+      {
+        "name": "compensated",
+        "wheels": 7,
+        "place_values": [
+          1000000,
+          100000,
+          10000,
+          1000,
+          100,
+          10,
+          1
+        ],
+        "note": "upper plate: 5 white wheels then 2 blue wheels (pilot read 71338.84 x 100 cu ft); VERIFY",
+        "optional": false
+      },
+      {
+        "name": "uncompensated",
+        "wheels": 7,
+        "place_values": null,
+        "note": "lower plate; too blurry in the pilot; mark it if you can see the wheel row, else press N",
+        "optional": true
+      }
+    ]
+  }
+}

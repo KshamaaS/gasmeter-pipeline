@@ -1,0 +1,54 @@
+{
+  "recording": "Commane lab NCL gas meter, 30 April 20:00 to 6 May 2026 (hard drive tars)",
+  "timezone": "America/New_York",
+  "meters": {
+    "ncl_counter": {
+      "cuft_per_count": 100.0,
+      "max_flow_cuft_per_min": 30.0,
+      "known_readings": [
+        {
+          "time": "2026-04-30T20:00:19-04:00",
+          "reading": 7139470.0,
+          "use": "anchor",
+          "source": "end of the 30 April NCL footage (Stage 4 reading, within 10 cu ft); the May footage starts 5 s later"
+        },
+        {
+          "time": "2026-05-01T10:02:06-04:00",
+          "reading": 7148450.0,
+          "use": "check",
+          "source": "counter read by eye in the footage (71484, whole counts only, so within 50 cu ft)"
+        },
+        {
+          "time": "2026-05-02T11:19:27-04:00",
+          "reading": 7160450.0,
+          "use": "check",
+          "source": "counter read by eye in the footage (71604, whole counts only, so within 50 cu ft)"
+        },
+        {
+          "time": "2026-05-03T12:38:48-04:00",
+          "reading": 7175050.0,
+          "use": "check",
+          "source": "counter read by eye in the footage (71750, whole counts only, so within 50 cu ft)"
+        },
+        {
+          "time": "2026-05-04T12:42:24-04:00",
+          "reading": 7187750.0,
+          "use": "check",
+          "source": "counter read by eye in the footage (71877, whole counts only, so within 50 cu ft)"
+        },
+        {
+          "time": "2026-05-05T11:57:07-04:00",
+          "reading": 7195450.0,
+          "use": "check",
+          "source": "counter read by eye in the footage (71954, whole counts only, so within 50 cu ft)"
+        },
+        {
+          "time": "2026-05-06T10:42:32-04:00",
+          "reading": 7202850.0,
+          "use": "check",
+          "source": "counter read by eye in the footage (72028, whole counts only, so within 50 cu ft)"
+        }
+      ]
+    }
+  }
+}
