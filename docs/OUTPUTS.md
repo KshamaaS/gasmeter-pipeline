@@ -126,7 +126,7 @@ Clip flags in `clips.csv`: `unreadable`, `no_timestamp`, `partial_decode` (under
 | `summary.txt` | one line per session |
 
 Session status: `ok` (dial meter found and verified in both views), `ok_one_view`, `counter` (NCL counter
-located), `flagged` (nothing could be verified; skipped by the reading stages), `no_frame`.
+located and verified), `flagged` (nothing could be verified; skipped by the reading stages), `no_frame`.
 
 ## Stages 3 and 4 (`RESULTS/stage3/`, `RESULTS/stage4/`)
 

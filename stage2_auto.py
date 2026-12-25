@@ -25,7 +25,7 @@ Outputs in results/stage2/:
 Status values:
   ok           dial meter found and verified in both views
   ok_one_view  verified in one view only (the other is blocked, blurred or in glare)
-  counter      NCL counter meter located (no hub check exists for it; glance at review.jpg)
+  counter      NCL counter meter located and verified (its window shows digit wheels like the reference)
   flagged      nothing could be verified; Stage 3 skips these clips and lists them
   no_frame     no readable clip in the session
 
@@ -48,6 +48,7 @@ from window_readings import find_hub  # noqa: E402
 MIN_HUBS = 5            # of 6 dial hubs that must be found
 MAX_RMS = 0.15          # allowed misfit of the hub pattern, as a fraction of the dial radius
 MIN_TEMPLATE = 0.25     # minimum outline match score for the counter meter
+MIN_COUNTER_LIKENESS = 0.15   # the located window must show digit wheels like the reference (real: 0.3 to 0.8)
 
 
 # ------------------------------------------------------------------ geometry
@@ -124,6 +125,20 @@ def verify_dials(img, geom):
     return out, checks
 
 
+def counter_likeness(view_img, win, ref_strip):
+    """How much the window looks like the reference counter: correlation of the vertical edges (digit strokes)
+    in the straightened windows. Real NCL windows score 0.3 to 0.8; other objects score near 0 or below."""
+    import stage4_counter as S4
+    g = cv2.cvtColor(view_img, cv2.COLOR_BGR2GRAY)
+    s = S4.strip_from(g, win["corners"], win["wheels"])
+
+    def edges(x):
+        x = np.abs(cv2.Sobel(x.astype(np.float32), cv2.CV_32F, 1, 0, ksize=3))
+        x -= x.mean()
+        return x / (np.linalg.norm(x) + 1e-6)
+    return float((edges(s) * edges(ref_strip)).sum())
+
+
 # ------------------------------------------------------------------ main
 
 def main():
@@ -140,6 +155,13 @@ def main():
     for k, im in ref_imgs.items():
         if im is None:
             sys.exit(f"Reference image for {k} not found: {HERE / models[k]['reference_image']}")
+
+    import stage4_counter as S4
+    ref_strips = {}
+    for view, vimg in split(ref_imgs["ncl_counter"]).items():
+        g = cv2.cvtColor(vimg, cv2.COLOR_BGR2GRAY)
+        ref_strips[view] = {w["name"]: S4.strip_from(g, w["corners"], w["wheels"])
+                            for w in models["ncl_counter"]["views"][view]["windows"]}
 
     sessions = load_sessions(results)
     if not sessions:
@@ -195,7 +217,15 @@ def main():
                                        views_new[view])
                 cnt_checks[view] = {"match": how}
                 if M is not None and score >= MIN_TEMPLATE:
-                    cnt_views[view] = apply_transform(models["ncl_counter"]["views"][view], M)
+                    geom = apply_transform(models["ncl_counter"]["views"][view], M)
+                    # verify: does the located window actually show number wheels like the reference?
+                    ok = True
+                    for w_new, w_ref in zip(geom["windows"], models["ncl_counter"]["views"][view]["windows"]):
+                        like = counter_likeness(views_new[view], w_new, ref_strips[view][w_ref["name"]])
+                        cnt_checks[view]["counter_likeness"] = round(like, 3)
+                        ok &= like >= MIN_COUNTER_LIKENESS
+                    if ok:
+                        cnt_views[view] = geom
             if cnt_views:
                 entry.update(meter="ncl_counter", status="counter", views=cnt_views,
                              checks={"dial_attempt": dial_checks, "counter": cnt_checks}, method="automatic")

@@ -25,7 +25,9 @@ darkening is compared with computed sunrise and sunset as a check on the camera 
 For every session, one clean daytime frame from the middle of the session is matched against reference pictures
 of each meter (`meter_models.json`, `refs/`), in each view separately: feature matching first, then edge template
 matching over scale and rotation. The result is checked, never assumed: for the dial meter, a dark hub disc must
-be found at no fewer than 5 of the 6 predicted dial positions, in the same pattern as the reference. If that fails,
+be found at no fewer than 5 of the 6 predicted dial positions, in the same pattern as the reference; for the counter,
+the located window, straightened, must show digit wheel edges like the reference window (edge correlation at
+least 0.15; real NCL windows score 0.3 to 0.8, other objects about 0). If that fails,
 the previous session's positions and then the counter reference are tried; if nothing passes, the session is
 flagged and skipped. The output (`stage2/marks.json`) gives each session's meter type and the positions of the
 dials or the counter wheels in each view.

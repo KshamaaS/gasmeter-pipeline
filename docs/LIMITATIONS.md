@@ -35,7 +35,9 @@ minutes, so shorter windows show steps).
 ## What it does not do
 
 * **Other meters or cameras** are not recognised without a reference picture ([NEW_METER.md](NEW_METER.md)).
-  Stage 2 flags sessions it cannot verify instead of guessing.
+  Stage 2 flags sessions it cannot verify instead of guessing. Example: the December 2026 footage of meter
+  3377610 with an Eagle Research electronic corrector is flagged; its LCD is unlit and barely legible on video, and
+  its blue light is a 1 second heartbeat, not a gas pulse.
 * **Time zone**: times are converted to New York local time throughout (`America/New_York` is set in the code;
   the settings file's `timezone` is not used yet). Footage from elsewhere needs that constant changed in
   `stage1.py` (`LOCAL_TZ`), `window_readings.py` (`TZ`, used by stages 3 and 4) and `tools/combine_readings.py`.
